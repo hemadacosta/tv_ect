@@ -107,6 +107,11 @@ url: "https://dai.ly/x9wgkv4",
 type: "dailymotion"
 },
 {
+title: "Mistério - Pavlov", //
+url: "https://vkvideo.ru/video-243821613_456239049",
+type: "vkvideo"
+},
+{
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
