@@ -334,12 +334,15 @@ function loadVideo(index, fromUser = false) {
   updateInfo(videoData.title || "Vídeo", `Vídeo ${index + 1} de ${sch.length}`);
 
   // Detecta tipo automaticamente
-  let type = videoData.type;
+  let type = String(videoData.type || videoData.Type || "").toLowerCase();
+  if (type === "youyube") type = "youtube";
+  if (type === "vk") type = "vkvideo";
   if (!type) {
     const u = String(videoData.url).toLowerCase();
     if (u.includes('youtube.com') || u.includes('youtu.be')) type = 'youtube';
     else if (u.includes('vimeo.com')) type = 'vimeo';
     else if (u.includes('dailymotion.com') || u.includes('dai.ly')) type = 'dailymotion';
+    else if (u.includes('vkvideo.ru') || u.includes('vk.com')) type = 'vkvideo';
     else if (u.includes('drive.google.com')) type = 'googledrive';
   }
   currentType = type;
@@ -359,7 +362,10 @@ function loadVideo(index, fromUser = false) {
       loadVimeo(videoData.url, autoplayEnabled);
       break;
     case 'dailymotion':
-      loadDailymotion(videoData.url, autoplayEnabled);
+      loadDailymotion(videoData.url, autoplayEnabled, videoData);
+      break;
+    case 'vkvideo':
+      loadVKVideo(videoData.url, autoplayEnabled);
       break;
     case 'googledrive':
       loadGoogleDrive(videoData.url);
@@ -372,21 +378,22 @@ function loadVideo(index, fromUser = false) {
 
 // ====== LIMPEZA DE PLAYERS ======
 function clearPlayerContainer() {
-  const container = document.getElementById('player');
-  if (!container) return;
-
+  // O YouTube substitui #player por um iframe: recriar o contêiner real.
+  if (window._vimeoCheckInterval) clearInterval(window._vimeoCheckInterval);
   if (ytPlayer) {
-    try { ytPlayer.destroy(); } catch (e) { console.warn("Erro ao destruir YouTube:", e); }
+    try { ytPlayer.destroy(); } catch (_) {}
     ytPlayer = null;
   }
-
   if (vimeoPlayer) {
-    try { vimeoPlayer.destroy(); } catch (e) { console.warn("Erro ao destruir Vimeo:", e); }
+    try { Promise.resolve(vimeoPlayer.destroy()).catch(() => {}); } catch (_) {}
     vimeoPlayer = null;
   }
-
   dailymotionPlayer = null;
-  container.innerHTML = '';
+  const old = document.getElementById('player');
+  if (old) old.remove();
+  const container = document.createElement('div');
+  container.id = 'player';
+  videoWrapper.insertBefore(container, navControls);
 }
 
 // ====== YOUTUBE ======
@@ -442,7 +449,7 @@ function loadYouTube(url, allowAutoplay) {
       }
     }
 
-    if (vimeoPlayer) clearPlayerContainer();
+    if (vimeoPlayer || document.querySelector("#player iframe")) clearPlayerContainer();
 
     ytPlayer = new YT.Player('player', {
       height: '100%',
@@ -623,61 +630,73 @@ function loadVimeo(url, allowAutoplay) {
 }
 
 // ====== DAILYMOTION ======
+function externalFrame(url, id, status) {
+  clearPlayerContainer();
+  const frame = document.createElement('iframe');
+  frame.id = id;
+  frame.src = url;
+  frame.title = safeSchedule()[currentIndex]?.title?.replace(/<[^>]*>/g, '') || 'Vídeo';
+  frame.allow = 'autoplay; fullscreen; picture-in-picture; web-share';
+  frame.allowFullscreen = true;
+  frame.style.cssText = 'border:0;width:100%;height:100%;position:absolute;top:0;left:0';
+  document.getElementById('player').appendChild(frame);
+  document.getElementById('status-text').textContent = status;
+  return frame;
+}
+
 function extractDailymotionID(url) {
-  if (!url) return null;
-  const u = String(url).trim();
-
-  const patterns = [
-    /dailymotion\.com\/video\/([a-zA-Z0-9]+)/,
-    /dai\.ly\/([a-zA-Z0-9]+)/,
-    /geo\.dailymotion\.com\/player\.html\?video=([a-zA-Z0-9]+)/
-  ];
-
-  for (const pattern of patterns) {
-    const m = u.match(pattern);
-    if (m) return m[1];
-  }
-
+  try {
+    const u = new URL(url);
+    if (u.hostname === 'geo.dailymotion.com') return u.searchParams.get('video');
+    if (u.hostname === 'dai.ly') return u.pathname.split('/')[1];
+    if (['www.dailymotion.com','dailymotion.com'].includes(u.hostname))
+      return u.pathname.match(/\/video\/([a-zA-Z0-9]+)/)?.[1];
+  } catch (_) {}
   return null;
 }
 
-function loadDailymotion(url, allowAutoplay) {
+function loadDailymotion(url, allowAutoplay, entry = {}) {
   const videoId = extractDailymotionID(url);
-  if (!videoId) {
-    console.error("ID Dailymotion não encontrado:", url);
-    updateInfo("Erro no Dailymotion", "Não encontrei o ID do vídeo. Verifique a URL.");
+  const embeddedId = url.match(/^https:\/\/geo\.dailymotion\.com\/player\/([a-zA-Z0-9]+)\.html/)?.[1];
+  const playerId = embeddedId || entry.playerId || (typeof dailymotionPlayerId !== 'undefined' ? dailymotionPlayerId : '');
+  if (!videoId || !/^[a-zA-Z0-9]+$/.test(videoId) || !/^[a-zA-Z0-9]+$/.test(playerId)) {
+    clearPlayerContainer();
+    document.getElementById('status-text').textContent = 'Dailymotion: informe um Player ID válido no config.js ou use a URL de incorporação completa.';
     return;
   }
+  const embed = new URL(`https://geo.dailymotion.com/player/${playerId}.html`);
+  embed.searchParams.set('video', videoId);
+  dailymotionPlayer = externalFrame(embed.href, 'dailymotion-player', 'Dailymotion: use Próximo ao terminar.');
+}
 
-  console.log("Carregando vídeo Dailymotion:", videoId);
-
-  clearPlayerContainer();
-
-  const container = document.getElementById('player');
-
-  const autoplayParam = allowAutoplay ? 'autoplay=1' : 'autoplay=0';
-  const muteParam = 'mute=1';
-  const embedUrl = `https://www.dailymotion.com/embed/video/${videoId}?${autoplayParam}&${muteParam}&controls=1&ui-logo=0&sharing-enable=0`;
-
-  container.innerHTML = `
-    <iframe 
-      id="dailymotion-player"
-      src="${embedUrl}" 
-      width="100%" 
-      height="100%"
-      frameborder="0" 
-      allowfullscreen
-      allow="autoplay; fullscreen; picture-in-picture"
-      style="border: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0;"
-    ></iframe>
-  `;
-
-  dailymotionPlayer = document.getElementById('dailymotion-player');
-
-  updateInfo(
-    document.getElementById('video-title')?.innerText || "Vídeo",
-    isTouchDevice ? "Dailymotion: toque para iniciar" : "Dailymotion: reproduzindo"
-  );
+// ====== VK VIDEO ======
+function vkEmbedURL(url, autoplay) {
+  try {
+    const u = new URL(url);
+    if (!['vkvideo.ru','www.vkvideo.ru','vk.com','www.vk.com','m.vk.com'].includes(u.hostname)) return null;
+    const out = new URL('https://vkvideo.ru/video_ext.php');
+    if (u.pathname === '/video_ext.php') {
+      for (const key of ['oid','id','hash','hd']) {
+        if (u.searchParams.has(key)) out.searchParams.set(key, u.searchParams.get(key));
+      }
+    } else {
+      const m = (u.searchParams.get('z') || u.pathname).match(/video(-?\d+)_(\d+)/);
+      if (!m) return null;
+      out.searchParams.set('oid', m[1]); out.searchParams.set('id', m[2]);
+    }
+    if (!/^-?\d+$/.test(out.searchParams.get('oid') || '') || !/^\d+$/.test(out.searchParams.get('id') || '')) return null;
+    if (autoplay) out.searchParams.set('autoplay','1');
+    return out.href;
+  } catch (_) { return null; }
+}
+function loadVKVideo(url, autoplay) {
+  const embed = vkEmbedURL(url, autoplay);
+  if (!embed) {
+    clearPlayerContainer();
+    document.getElementById('status-text').textContent = 'VK Video: URL inválida. Use o endereço de incorporação oficial.';
+    return;
+  }
+  externalFrame(embed, 'vk-player', 'VK Video: use Próximo ao terminar.');
 }
 
 // ====== GOOGLE DRIVE ======
