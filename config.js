@@ -102,6 +102,11 @@ url: "https://youtu.be/AOBIl0WbPo8",
 type: "youtube"
 },
 {
+title: "A Origem da Vida - Criação ou Evolução", // 44min52s
+url: "https://dai.ly/x9wgkv4",
+type: "dailymotion"
+},
+{
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
