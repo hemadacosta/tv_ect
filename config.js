@@ -1,6 +1,6 @@
 // config.js
 // Lista de vídeos da programação
-// Tipos suportados: 'youtube', 'vimeo', 'googledrive', 'dailymotion'
+// Tipos suportados: 'youtube', 'vimeo', 'googledrive', 'dailymotion', 'vkvideo'
 
 // Preencha com o Player ID do seu Dailymotion Studio (não é o ID do vídeo).
 const dailymotionPlayerId = "x8lr5";
