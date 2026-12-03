@@ -696,7 +696,7 @@ function loadVKVideo(url, autoplay) {
     document.getElementById('status-text').textContent = 'VK Video: URL inválida. Use o endereço de incorporação oficial.';
     return;
   }
-  externalFrame(embed, 'vk-player', 'VK Video: use Próximo ao terminar.');
+  externalFrame(embed, 'vk-player', 'VK Video: use o botão Próximo ao terminar para avançar para a próxima programação.');
 }
 
 // ====== GOOGLE DRIVE ======
