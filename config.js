@@ -37,6 +37,11 @@ url: "https://youtu.be/g32M7Q-cNo4",
 type: "youtube"
 },
 {
+title: "Babel (2006)", // 2h23min14s
+url: "https://vkvideo.ru/video-243821613_456239057",
+type: "vkvideo"
+},
+{
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
