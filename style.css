@@ -284,3 +284,14 @@ body {
   position: relative;
   z-index: 1;
 }
+/* v15: o SDK Dailymotion deve ocupar toda a área útil, sem proporção duplicada. */
+#video-wrapper { min-height: 0; }
+#player > .dm-fullsize, #player > div[id^="dm-"] {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  padding: 0 !important; margin: 0 !important; display: block !important;
+}
+#player:has(.dm-fullsize) iframe, #player:has(> div[id^="dm-"]) iframe {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+}
