@@ -6,6 +6,7 @@
 let currentIndex = 0;
 let generation = 0;
 let vkPlayer = null;
+let vkMessageHandler = null;
 let dmLibrary = null;
 let vkLibrary = null;
 function advanceOnce(token) {
@@ -401,6 +402,7 @@ function clearPlayerContainer() {
 
   if (dailymotionPlayer) { try { dailymotionPlayer.destroy(); } catch (_) {} }
   dailymotionPlayer = null;
+  if (vkMessageHandler) { window.removeEventListener("message", vkMessageHandler); vkMessageHandler = null; }
   if (vkPlayer) { try { vkPlayer.destroy?.(); } catch (_) {} }
   vkPlayer = null;
   clearInterval(window._vimeoCheckInterval);
@@ -671,6 +673,7 @@ async function loadDailymotion(url, allowAutoplay) {
   const id = typeof dailymotionPlayerId !== 'undefined' ? dailymotionPlayerId : 'x8lr5';
   if (!video || !id) { statusOnly('Dailymotion: ID inválido'); return; }
   const mount = mountPlayer('dm-' + token);
+  mount.classList.add('dm-fullsize');
   try {
     if (!dmLibrary) dmLibrary = loadLibrary(`https://geo.dailymotion.com/libs/player/${id}.js`).catch(e => { dmLibrary = null; throw e; });
     await dmLibrary;
@@ -710,6 +713,29 @@ async function loadVK(url, allowAutoplay) {
     embed.searchParams.set('js_api', '1');
   } catch (e) { statusOnly('VK Video: endereço inválido'); return; }
   const frame = embedFrame(embed.href, 'vk-player');
+  let duration = 0, advertising = false;
+  function observe(event, state = {}) {
+    if (token !== generation || currentType !== 'vkvideo') return;
+    if (event === 'adStarted') { advertising = true; return; }
+    if (event === 'adCompleted') { advertising = false; return; }
+    if (advertising) return;
+    if (event === 'ended') { advanceOnce(token); return; }
+    if (event !== 'timeupdate' && event !== 'started' && event !== 'resumed') return;
+    const t = Number(state.time), d = Number(state.duration);
+    if (Number.isFinite(d) && d > 0) duration = d;
+    if (!Number.isFinite(t) || t < 0) return;
+    if (duration > 0 && t > 0 && t <= duration && duration - t <= 0.75) {
+      advanceOnce(token); return;
+    }
+  }
+  vkMessageHandler = (message) => {
+    if (message.source !== frame.contentWindow) return;
+    if (!/^https:\/\/(?:[a-z0-9-]+\.)?(?:vkvideo\.ru|vk\.ru|vk\.com)$/.test(message.origin)) return;
+    let data = message.data;
+    if (typeof data === 'string') { try { data = JSON.parse(data); } catch (_) { return; } }
+    if (data && typeof data === 'object' && typeof data.event === 'string') observe(data.event, data);
+  };
+  window.addEventListener('message', vkMessageHandler);
   statusOnly('VK Video: conectando API');
   try {
     if (!vkLibrary) vkLibrary = loadLibrary('https://vk.com/js/api/videoplayer.js').catch(e => { vkLibrary = null; throw e; });
@@ -717,12 +743,14 @@ async function loadVK(url, allowAutoplay) {
     if (token !== generation) return;
     const player = window.VK.VideoPlayer(frame);
     vkPlayer = player;
-    player.on('ended', () => advanceOnce(token));
+    for (const event of ['ended', 'timeupdate', 'started', 'resumed', 'adStarted', 'adCompleted']) {
+      player.on(event, state => observe(event, state));
+    }
     statusOnly('VK Video: avanço automático experimental');
   } catch (e) {
     if (token !== generation) return;
     console.warn('VK SDK:', e);
-    statusOnly('VK Video: API indisponível; avance manualmente.');
+    statusOnly('VK Video: monitoramento alternativo; se necessário, avance manualmente.');
   }
 }
 
