@@ -1,5 +1,5 @@
 
-// script.js (v17) — Botões condicionais por dispositivo + Otimizado para Mobile
+// script.js (v12) — Botões condicionais por dispositivo + Otimizado para Mobile
 // DESKTOP: Botões aparecem apenas no hover
 // MOBILE/TABLET: Botões aparecem apenas ao tocar na tela
 
@@ -721,7 +721,7 @@ async function loadVK(url, allowAutoplay) {
     if (advertising) return;
     if (event === 'ended') { advanceOnce(token); return; }
     if (event !== 'timeupdate' && event !== 'started' && event !== 'resumed') return;
-    const t = Number(state?.time), d = Number(state?.duration);
+    const t = Number(state.time), d = Number(state.duration);
     if (Number.isFinite(d) && d > 0) duration = d;
     if (!Number.isFinite(t) || t < 0) return;
     if (duration > 0 && t > 0 && t <= duration && duration - t <= 0.75) {
@@ -736,17 +736,14 @@ async function loadVK(url, allowAutoplay) {
     if (data && typeof data === 'object' && typeof data.event === 'string') observe(data.event, data);
   };
   window.addEventListener('message', vkMessageHandler);
-  statusOnly('VK Video: aguardando início nativo');
-  // Permite que o iframe inicie naturalmente antes de conectar o SDK.
-  await new Promise(resolve => setTimeout(resolve, 3000));
-  if (token !== generation || currentType !== 'vkvideo') return;
+  statusOnly('VK Video: conectando API');
   try {
     if (!vkLibrary) vkLibrary = loadLibrary('https://vk.com/js/api/videoplayer.js').catch(e => { vkLibrary = null; throw e; });
     await vkLibrary;
     if (token !== generation) return;
     const player = window.VK.VideoPlayer(frame);
     vkPlayer = player;
-    for (const event of ['ended', 'timeupdate', 'adStarted', 'adCompleted']) {
+    for (const event of ['ended', 'timeupdate', 'started', 'resumed', 'adStarted', 'adCompleted']) {
       player.on(event, state => observe(event, state));
     }
     statusOnly('VK Video: avanço automático experimental');
