@@ -19,7 +19,7 @@ title: "TV ECT",
 {
 title: "Nunca deixe de Lembrar (2018)", // 3h09min04s
 url: "https://vkvideo.ru/video-243821613_456239059",
-type: "googledrive"
+type: "vkvideo"
 },
 {
 title: "TV ECT",
