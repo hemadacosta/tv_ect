@@ -1,5 +1,5 @@
 
-// script.js (v16) — Botões condicionais por dispositivo + Otimizado para Mobile
+// script.js (v17) — Botões condicionais por dispositivo + Otimizado para Mobile
 // DESKTOP: Botões aparecem apenas no hover
 // MOBILE/TABLET: Botões aparecem apenas ao tocar na tela
 
@@ -711,16 +711,9 @@ async function loadVK(url, allowAutoplay) {
     }
     embed.searchParams.set('autoplay', allowAutoplay ? '1' : '0');
     embed.searchParams.set('js_api', '1');
-    if (allowAutoplay) embed.searchParams.set('muted', '1');
   } catch (e) { statusOnly('VK Video: endereço inválido'); return; }
   const frame = embedFrame(embed.href, 'vk-player');
-  let duration = 0, advertising = false, hasStarted = false, startRequested = false;
-  function requestStart(player) {
-    if (!allowAutoplay || hasStarted || startRequested || token !== generation || currentType !== 'vkvideo') return;
-    startRequested = true;
-    try { player.mute?.(); } catch (_) {}
-    try { Promise.resolve(player.play()).catch(() => {}); } catch (_) {}
-  }
+  let duration = 0, advertising = false;
   function observe(event, state = {}) {
     if (token !== generation || currentType !== 'vkvideo') return;
     if (event === 'adStarted') { advertising = true; return; }
@@ -729,7 +722,6 @@ async function loadVK(url, allowAutoplay) {
     if (event === 'ended') { advanceOnce(token); return; }
     if (event !== 'timeupdate' && event !== 'started' && event !== 'resumed') return;
     const t = Number(state?.time), d = Number(state?.duration);
-    if (event === 'started' || event === 'resumed' || t > 0) hasStarted = true;
     if (Number.isFinite(d) && d > 0) duration = d;
     if (!Number.isFinite(t) || t < 0) return;
     if (duration > 0 && t > 0 && t <= duration && duration - t <= 0.75) {
@@ -744,18 +736,19 @@ async function loadVK(url, allowAutoplay) {
     if (data && typeof data === 'object' && typeof data.event === 'string') observe(data.event, data);
   };
   window.addEventListener('message', vkMessageHandler);
-  statusOnly('VK Video: conectando API');
+  statusOnly('VK Video: aguardando início nativo');
+  // Permite que o iframe inicie naturalmente antes de conectar o SDK.
+  await new Promise(resolve => setTimeout(resolve, 3000));
+  if (token !== generation || currentType !== 'vkvideo') return;
   try {
     if (!vkLibrary) vkLibrary = loadLibrary('https://vk.com/js/api/videoplayer.js').catch(e => { vkLibrary = null; throw e; });
     await vkLibrary;
     if (token !== generation) return;
     const player = window.VK.VideoPlayer(frame);
     vkPlayer = player;
-    for (const event of ['ended', 'timeupdate', 'started', 'resumed', 'adStarted', 'adCompleted']) {
+    for (const event of ['ended', 'timeupdate', 'adStarted', 'adCompleted']) {
       player.on(event, state => observe(event, state));
     }
-    try { player.on('inited', () => requestStart(player)); } catch (_) {}
-    setTimeout(() => requestStart(player), 1200);
     statusOnly('VK Video: avanço automático experimental');
   } catch (e) {
     if (token !== generation) return;
