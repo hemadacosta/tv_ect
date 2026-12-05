@@ -119,7 +119,7 @@ type: "vkvideo"
 {
 title: "Laranja Mecânica (1971)",
 url: "https://cdnst20.tokyvideo.com/videos/678/678959/mp4/655ab839bba3551338a9f9f1ee0eadb51435c209f1b8a4fec7514719e93c8009.mp4?secure=sopwfI7ibOv9rtKZaTFzlw%3D%3D%2C1796570471",
-type: "googledrive"
+type: "vkvideo"
 },
 {
 title: "TV ECT",
