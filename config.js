@@ -48,8 +48,8 @@ title: "TV ECT",
 },
 {
 title: "Os lobos nunca choram (1983)", // 1h45min26s
-url: "https://drive.google.com/file/d/19MqIGlY2Qm-9Zg3fqsX4V5Hk2q31X-UE/preview",
-type: "googledrive"
+url: "https://vkvideo.ru/video381387660_456239435",
+type: "vkvideo"
 },
 {
 title: "TV ECT",
