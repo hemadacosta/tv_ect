@@ -746,7 +746,7 @@ async function loadVK(url, allowAutoplay) {
     for (const event of ['ended', 'timeupdate', 'started', 'resumed', 'adStarted', 'adCompleted']) {
       player.on(event, state => observe(event, state));
     }
-    statusOnly('VK Video: avanço automático experimental');
+    statusOnly('VK Video: avanço automático - ajuste o volume');
   } catch (e) {
     if (token !== generation) return;
     console.warn('VK SDK:', e);
