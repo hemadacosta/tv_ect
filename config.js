@@ -117,6 +117,11 @@ url: "https://vkvideo.ru/video-243821613_456239049",
 type: "vkvideo"
 },
 {
+title: "Contato (1997)",
+url: "https://vk.ru/video_ext.php?oid=-243821613&id=456239064&hash=cba61d5b59f911f5",
+type: "vkvideo"
+},
+{
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
