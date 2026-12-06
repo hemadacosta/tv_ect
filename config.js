@@ -118,7 +118,7 @@ type: "vkvideo"
 },
 {
 title: "Contato (1997)",
-url: "https://vk.ru/video_ext.php?oid=-243821613&id=456239064&hash=cba61d5b59f911f5",
+url: "https://vkvideo.ru/video-243821613_456239064",
 type: "vkvideo"
 },
 {
