@@ -1,5 +1,5 @@
 
-// script.js (v12) — Botões condicionais por dispositivo + Otimizado para Mobile
+// script.js (v18) — Botões condicionais por dispositivo + Otimizado para Mobile
 // DESKTOP: Botões aparecem apenas no hover
 // MOBILE/TABLET: Botões aparecem apenas ao tocar na tela
 
@@ -19,6 +19,16 @@ let vimeoPlayer = null;
 let dailymotionPlayer = null;
 let currentType = null;
 let currentVolume = 100;
+let vkAudioRequested = false;
+
+function applyVKAudio(player = vkPlayer) {
+  if (!player || currentType !== "vkvideo" || !vkAudioRequested) return;
+  try {
+    player.setVolume?.(currentVolume);
+    if (currentVolume > 0) player.unmute?.();
+    else player.mute?.();
+  } catch (e) { console.warn("VK áudio:", e); }
+}
 let autoplayEnabled = true;
 let manualControl = false;
 let vimeoAPILoaded = false;
@@ -68,6 +78,8 @@ function applyVolumeToPlayer() {
 if (volumeSlider) {
   volumeSlider.addEventListener('input', () => {
     setVolumeUI(volumeSlider.value);
+    vkAudioRequested = true;
+    applyVKAudio();
     applyVolumeToPlayer();
     maybeUnmuteIfUserChangedVolume();
   }, { passive: true });
@@ -713,7 +725,7 @@ async function loadVK(url, allowAutoplay) {
     embed.searchParams.set('js_api', '1');
   } catch (e) { statusOnly('VK Video: endereço inválido'); return; }
   const frame = embedFrame(embed.href, 'vk-player');
-  let duration = 0, advertising = false;
+  let duration = 0, advertising = false, audioApplied = false;
   function observe(event, state = {}) {
     if (token !== generation || currentType !== 'vkvideo') return;
     if (event === 'adStarted') { advertising = true; return; }
@@ -721,9 +733,13 @@ async function loadVK(url, allowAutoplay) {
     if (advertising) return;
     if (event === 'ended') { advanceOnce(token); return; }
     if (event !== 'timeupdate' && event !== 'started' && event !== 'resumed') return;
-    const t = Number(state.time), d = Number(state.duration);
+    const t = Number(state?.time), d = Number(state?.duration);
     if (Number.isFinite(d) && d > 0) duration = d;
     if (!Number.isFinite(t) || t < 0) return;
+    if (t > 0 && vkPlayer && vkAudioRequested && !audioApplied) {
+      audioApplied = true;
+      applyVKAudio();
+    }
     if (duration > 0 && t > 0 && t <= duration && duration - t <= 0.75) {
       advanceOnce(token); return;
     }
@@ -736,17 +752,20 @@ async function loadVK(url, allowAutoplay) {
     if (data && typeof data === 'object' && typeof data.event === 'string') observe(data.event, data);
   };
   window.addEventListener('message', vkMessageHandler);
-  statusOnly('VK Video: conectando API');
+  statusOnly('VK Video: aguardando início nativo');
+  // Permite que o iframe inicie naturalmente antes de conectar o SDK.
+  await new Promise(resolve => setTimeout(resolve, 3000));
+  if (token !== generation || currentType !== 'vkvideo') return;
   try {
     if (!vkLibrary) vkLibrary = loadLibrary('https://vk.com/js/api/videoplayer.js').catch(e => { vkLibrary = null; throw e; });
     await vkLibrary;
     if (token !== generation) return;
     const player = window.VK.VideoPlayer(frame);
     vkPlayer = player;
-    for (const event of ['ended', 'timeupdate', 'started', 'resumed', 'adStarted', 'adCompleted']) {
+    for (const event of ['ended', 'timeupdate', 'adStarted', 'adCompleted']) {
       player.on(event, state => observe(event, state));
     }
-    statusOnly('VK Video: avanço automático experimental - ajuste o volume');
+    statusOnly('VK Video: avanço automático');
   } catch (e) {
     if (token !== generation) return;
     console.warn('VK SDK:', e);
