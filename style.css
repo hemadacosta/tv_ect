@@ -295,3 +295,15 @@ body {
   position: absolute !important; inset: 0 !important;
   width: 100% !important; height: 100% !important;
 }
+
+/* v18: navegação fora do iframe, sem cobrir controles nativos. */
+#nav-controls, #nav-controls.show {
+  position: static; flex: 0 0 auto; opacity: 1 !important;
+  pointer-events: auto !important; padding: 2px 10px;
+  background: #171717; z-index: auto;
+}
+#nav-controls button {
+  padding: 3px 10px; min-height: 28px; font-size: 12px;
+  border-radius: 5px; background: #242424;
+}
+@media (pointer: coarse) { #nav-controls button { min-height: 36px; } }
