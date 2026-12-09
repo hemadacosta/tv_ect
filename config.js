@@ -122,6 +122,11 @@ url: "https://vkvideo.ru/video-243821613_456239064",
 type: "vkvideo"
 },
 {
+title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
 title: "Estrelas Além do Tempo (Hidden Figures, 2016)",
 url: "https://vkvideo.ru/video-243821613_456239067",
 type: "vkvideo"
