@@ -68,8 +68,8 @@ title: "TV ECT",
 },
 {
 title: "Soul (2020)", // 1h40min31s
-url: "https://drive.google.com/file/d/1sfBv9Cb1XcwtDDVSV5ZfFBlVAxWUgS1f/preview",
-type: "googledrive"
+url: "https://vkvideo.ru/video-243821613_456239066",
+type: "vkvideo"
 },
 {
 title: "Estética, Educação e Didática Filosófica Mínima", // 1h03min36s
