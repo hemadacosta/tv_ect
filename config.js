@@ -132,13 +132,33 @@ url: "https://drive.google.com/file/d/1KahcP2-bxQr1uzKAMg91bGGSgrYw2Bcp/preview"
 type: "googledrive"
 },
 {
+    title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
 title: "O Céu de Outubro (1999)",
 url: "https://vkvideo.ru/video-243821613_456239069",
 type: "vkvideo"
 },
 {
+    title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
 title: "The Time of Apollo (O Tempo de Apolo) (1975)",
 url: "https://vkvideo.ru/video-243821613_456239068",
+type: "vkvideo"
+},
+{
+    title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
+title: "Erin Brockovich - uma Mulher de Talento (2000)", // 2h11min18s
+url: "https://vkvideo.ru/video-243821613_456239070",
 type: "vkvideo"
 },
 {
