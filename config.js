@@ -128,8 +128,8 @@ title: "TV ECT",
 },
 {
 title: "Estrelas Além do Tempo (Hidden Figures, 2016)",
-url: "https://drive.google.com/file/d/1KahcP2-bxQr1uzKAMg91bGGSgrYw2Bcp/preview",
-type: "googledrive"
+url: "https://vkvideo.ru/video-243821613_456239072",
+type: "vkvideo"
 },
 {
     title: "TV ECT",
