@@ -162,6 +162,16 @@ url: "https://vkvideo.ru/video-243821613_456239070",
 type: "vkvideo"
 },
 {
+ title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
+title: "Perdido em Marte (2015)",
+url: "https://vkvideo.ru/video-243821613_456239073",
+type: "vkvideo"
+},
+{
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
