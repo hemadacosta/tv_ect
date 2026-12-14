@@ -158,8 +158,8 @@ type: "vkvideo"
 },
 {
 title: "Erin Brockovich - uma Mulher de Talento (2000)", // 2h11min18s
-url: "https://vkvideo.ru/video-243821613_456239070",
-type: "vkvideo"
+url: "https://vimeo.com/411123277?fl=pl&fe=cm",
+type: "vimeo"
 },
 {
  title: "TV ECT",
