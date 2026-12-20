@@ -128,8 +128,8 @@ title: "TV ECT",
 },
 {
 title: "Estrelas Além do Tempo (Hidden Figures, 2016)",
-url: "https://drive.google.com/file/d/1KahcP2-bxQr1uzKAMg91bGGSgrYw2Bcp/preview",
-type: "googledrive"
+url: "https://vkvideo.ru/video-243821613_456239072",
+type: "vkvideo"
 },
 {
     title: "TV ECT",
@@ -247,6 +247,11 @@ url: "https://youtu.be/Mt0xq5LiHKE",
 type: "youtube"
 },
 {
+    title: "A Chegada (2016)",
+    url: "https://vkvideo.ru/video-243821613_456239065",
+    type: "vkvideo"
+},
+{        
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
