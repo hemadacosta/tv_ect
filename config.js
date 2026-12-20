@@ -7,8 +7,8 @@ const dailymotionPlayerId = "x8lr5";
 
 const schedule = [
     {
-title: '🎬 <a href="https://drive.google.com/file/d/1MPSTqFZ2J2mdtW0CWJmxO0sWIOUUiY7L/view?usp=sharing" target="_blank" style="color: #4CAF50; font-weight: bold;">Programação da semana</a> |Promoção do Letramento Científico no Ensino de Ciência: uma proposta motivacional/estética dentro da Teoriação Polilógica', // 12min15s
-url: "https://youtu.be/UeKLjQh8eoc",
+title: "Inherit The Wind (1999) - O Vento Será Tua Herança",
+url: "https://youtu.be/NYCfo4hVolQ?si=YEwzO1uk_31NeTbx",
 type: "youtube"
 },
 {
@@ -27,16 +27,16 @@ title: "TV ECT",
     type: "youtube"
 },
 {
-title: "Arcimboldo - O segredo sombrio por trás das faces de frutas", // 14min57s
-url: "https://youtu.be/UE_fnen4YpE",
+title: "Grandes Mitos Gregos: Medeia",
+url: "https://youtu.be/zqfhJDvuzDE?si=AeLuF6-EXNP39_GA",
 type: "youtube"
 },
 {
-title: "O que é Teoria da Complexidade - A Nova Ciência", // 56min24s
-url: "https://youtu.be/g32M7Q-cNo4",
+title: "A Queda - as últimas horas de Hitler",
+url: "https://youtu.be/RL5ezvshiDM?si=2rq2FUraqFHu4Ve9",
 type: "youtube"
 },
-{
+{ 
 title: "Babel (2006)", // 2h23min14s
 url: "https://vkvideo.ru/video-243821613_456239057",
 type: "vkvideo"
@@ -57,10 +57,10 @@ title: "TV ECT",
     type: "youtube"
 },
 {
-title: "Avatar (2009)", // 2h58min09s
-url: "ttps://drive.google.com/file/d/1OplTfTxhfJsFta5LgO1YG-JdklN2VlL8/preview",
-type: "googledrive"
-},
+title: "O Matemático - Adventures of a Mathematician (2020)",
+url: "https://youtu.be/978BUOV5Swc?si=CskLm-8fUX847Ueg",
+type: "youtube"
+}, 
 {
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
@@ -72,8 +72,8 @@ url: "https://vkvideo.ru/video-243821613_456239066",
 type: "vkvideo"
 },
 {
-title: "Estética, Educação e Didática Filosófica Mínima", // 1h03min36s
-url: "https://youtu.be/fu3cbtoA2Nw",
+title: "Enigma, O Jogo da Imitação",
+url: "https://youtu.be/lRid96uWpqo?si=1YAC_vbGGxapG8Oq",
 type: "youtube"
 },
 {
@@ -82,39 +82,39 @@ title: "TV ECT",
     type: "youtube"
 },
 {
-title: "A Educação Proibida (2012)", // 2h25min38s
-url: "https://youtu.be/OTerSwwxR9Y",
-type: "youtube"
+title: "Escritores da Liberdade (2007)",
+url: "https://player.vimeo.com/video/1102925342?h=f0f14ace87",
+type: "vimeo"
 },
-{
-title: "Quando Sinto que Já Sei (2014)", // 1h18min29s
-url: "https://youtu.be/HX6P6P3x1Qg?si=1wSahc2SY2gTjiPK",
-type: "youtube"
+{ 
+title: "Uma mente brilhante (2001)",
+url: "https://player.vimeo.com/video/382446611?h=65d4fbb945",
+type: "vimeo"
 },
-{
+{ 
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
 },
 {
-title: "Ser e Ter (2002)", // 1h40min05s
-url: "https://youtu.be/S3NvjK3iHQk",
+title: "Quase Deuses (2004)",
+url: "https://youtu.be/2b4peUNL710?si=BzokINNMj_bSM8FG",
+type: "youtube"
+},
+{ 
+title: "Armageddon (1998)",
+url: "https://youtu.be/F2kgc9z8Hr8",
 type: "youtube"
 },
 {
-title: "Entrevista com Edgar Morin (2000) - Roda Viva", // 1h27min43s
-url: "https://youtu.be/AOBIl0WbPo8",
+title: "A Guerra do Fogo (1981)", // 1h40min27s
+url: "https://youtu.be/82HNKle5WFU",
 type: "youtube"
 },
 {
-title: "A Origem da Vida - Criação ou Evolução", // 44min52s
-url: "https://dai.ly/x9wgkv4",
-type: "dailymotion"
-},
-{
-title: "Mistério - Pavlov", //
-url: "https://vkvideo.ru/video-243821613_456239049",
-type: "vkvideo"
+title: "Koyaanisqatsi (1983)", // 1h26min06s
+url: "https://youtu.be/OrptHs4BFl8",
+type: "youtube"
 },
 {
 title: "Contato (1997)",
@@ -147,9 +147,9 @@ type: "vkvideo"
     type: "youtube"
 },
 {
-title: "The Time of Apollo (O Tempo de Apolo) (1975)",
-url: "https://vkvideo.ru/video-243821613_456239068",
-type: "vkvideo"
+title: "Radioactive (2019)", // 1h42min00s
+url: "https://youtu.be/y5FVCeyfns0",
+type: "youtube"
 },
 {
     title: "TV ECT",
@@ -170,6 +170,81 @@ type: "vimeo"
 title: "Perdido em Marte (2015)",
 url: "https://vkvideo.ru/video-243821613_456239073",
 type: "vkvideo"
+},
+{
+title: "Tempestade Magnética (2009)", // 1h31min38s
+url: "https://youtu.be/Ql2xBHRrfLc",
+type: "youtube"
+},
+{
+     title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
+title: "O Ponto De Mutação (1990)", // 1h51min08s
+url: "https://youtu.be/Q-c5_xnRsTI", 
+type: "youtube"
+},
+{
+title: "O Homem que Viu o Infinito (2015)", // 1h48min35s
+url: "https://youtu.be/8mlJpbMVfpo",
+type: "youtube"
+},
+{
+     title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
+title: "Contágio (2011)", // 1h40min44s
+url: "https://youtu.be/Hlj-PhAJksE",
+type: "youtube"
+},
+{
+title: "Os Meninos do Brazil (1978)", // 2h04min57s
+url: "https://youtu.be/_v9TAhKOmD4",
+type: "youtube"
+},
+{
+     title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
+title: "A Marcha dos Pinguins (2005)", // 1h22min16s
+url: "https://youtu.be/UN-OFPxcvOs",
+type: "youtube"
+},
+{
+title: "Vida de Inseto (1998)", // 1h34min29s
+url: "https://youtu.be/vlk7hdikvDk",
+type: "youtube"
+},
+{
+title: "Viagem ao centro da Terra (2018)", // 1h29min56s
+url: "https://youtu.be/jqU7zumuop0",
+type: "youtube"
+},
+{
+     title: "TV ECT",
+    url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
+    type: "youtube"
+},
+{
+title: "Dirt! The Movie (2009)", // 1h20min24s
+url: "https://youtu.be/l-3uDm9O0PA",
+type: "youtube"
+},
+{
+title: "A Língua das Mariposas (1999)", // 1h31min32s
+url: "https://youtu.be/4gN6Z5sS1qo",
+type: "youtube"
+},
+{
+title: "Primer (2004)",
+url: "https://youtu.be/Mt0xq5LiHKE",
+type: "youtube"
 },
 {
 title: "TV ECT",
