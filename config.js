@@ -253,7 +253,7 @@ type: "youtube"
 },
 { 
 title: "Avatar (2009)",
-url: "https://vkvideo.ru/video-243821613_456239075",
+url: "https://vk.ru/video_ext.php?oid=-243821613&id=456239075&hash=914acaec9c17c00c",
 type: "vkvideo"
 },
 {
