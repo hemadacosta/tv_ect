@@ -251,7 +251,12 @@ type: "youtube"
     url: "https://vkvideo.ru/video-243821613_456239065",
     type: "vkvideo"
 },
-{        
+{ 
+title: "Avatar (2009)",
+url: "https://vkvideo.ru/video-243821613_456239075",
+type: "vkvideo"
+},
+{
 title: "TV ECT",
     url: "https://youtu.be/7t_vyWPGD2s?si=Zn70raI1AmqbZHxP",
     type: "youtube"
