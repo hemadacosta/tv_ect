@@ -98,7 +98,7 @@ title: "TV ECT",
 },
 {
 title: "Quase Deuses (2004)",
-url: "https://youtu.be/2b4peUNL710?si=BzokINNMj_bSM8FG",
+url: "https://youtu.be/xIOb3Zie38E",
 type: "youtube"
 },
 { 
